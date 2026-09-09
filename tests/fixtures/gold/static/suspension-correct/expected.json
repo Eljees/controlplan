@@ -1,0 +1,4 @@
+{
+  "expect_ids": [],
+  "forbid_ids": ["finding:auth.suspension.storage-without-enforce"]
+}

@@ -1,0 +1,53 @@
+name: Bug
+description: Something in the local control plane does not match documented behavior.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste tokens, grant graphs, or customer source.
+        Security issues go to SECURITY.md, not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - install / doctor / daemon
+        - adapter intercept
+        - verify / TaskContract
+        - findings / gold corpus
+        - sandbox
+        - docs / UX
+        - other
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: controlplan doctor --fix
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduce
+      description: Synthetic repo only. No secrets.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: OS / Python / controlplan version
+      placeholder: macOS 14 / Python 3.12 / controlplan 0.1.0

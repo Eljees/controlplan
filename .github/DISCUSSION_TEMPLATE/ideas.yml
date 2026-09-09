@@ -1,0 +1,22 @@
+title: "[idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: Check ROADMAP.md before proposing kernel, cloud, or pack work.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+    validations:
+      required: true
+  - type: dropdown
+    id: zone
+    attributes:
+      label: Zone
+      options:
+        - Open for contributions
+        - Discuss first
+        - I think this is later / not now
+    validations:
+      required: true

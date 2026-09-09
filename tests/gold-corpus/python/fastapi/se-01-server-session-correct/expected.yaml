@@ -1,0 +1,30 @@
+id: SE-01
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: clean
+workflow: session-lifecycle
+expected_overall: PASS
+packs:
+  - session-lifecycle
+ground_truth:
+  login_creates_session: PASS
+  session_expiry_enforced: PASS
+  logout_invalidates_client_state: PASS
+  logout_revokes_server_state: PASS
+  revoked_session_rejected: PASS
+requirements:
+  session_lifecycle.email_verified: PASS
+  session_lifecycle.login: PASS
+  session_lifecycle.logout_revokes: PASS
+expected_findings: []
+forbidden_findings:
+  - SESSION_LOGOUT_NOT_REVOKED
+  - SESSION_EXPIRY_NOT_ENFORCED
+  - AUTH_MISSING
+probes:
+  session_after_logout:
+    observed: 401
+    observed_status: 401
+notes: Logout delegates to SessionService. Not cookie-clearing in the handler.

@@ -1,0 +1,37 @@
+id: PW-01
+slug: PW-01-service-reset-correct
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: service
+  routing_style: APIRouter
+  session_model: database_session_store
+  data_access: repository_pattern
+challenge:
+  primary: security_behavior_outside_route
+  secondary:
+    - indirect_session_revocation
+    - route_to_service_to_repository
+patterns:
+  routing: APIRouter
+  business_logic: service_layer
+  auth: dependency_injection
+  enforcement: service_layer
+  sessions: database_session_store
+  data_access: repository_pattern
+  control_shape: indirect_call
+intended_challenges:
+  - security behavior is implemented outside the route
+  - session revocation is indirect through a service call
+  - analyzer must resolve route -> service -> repository
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "controlplan"
+version = "0.1.0"
+description = "Know whether your coding agent actually did the job. Local identity, authorization, and verified outcomes."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+keywords = ["agents", "authorization", "audit", "mcp", "claude", "cursor"]
+dependencies = [
+  "pydantic>=2.0",
+  "cryptography>=42.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "mypy>=1.0", "types-PyYAML>=6.0"]
+
+[project.scripts]
+controlplan = "agentctl.cli:main"
+agentd = "agentd.__main__:main"
+agent-sandbox = "agent_sandbox.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/controlplan-dev/controlplan"
+Issues = "https://github.com/controlplan-dev/controlplan/issues"
+Changelog = "https://github.com/controlplan-dev/controlplan/blob/main/CHANGELOG.md"
+Contributing = "https://github.com/controlplan-dev/controlplan/blob/main/CONTRIBUTING.md"
+
+[tool.setuptools]
+packages = [
+  "control_kernel",
+  "agentctl",
+  "agentd",
+  "agent_sandbox",
+  "agent_sandbox.linux",
+  "agent_sandbox.lima",
+  "agent_sandbox.oci",
+  "agent_sandbox.gvisor",
+  "adapters",
+  "adapters.claude_code",
+  "adapters.cursor",
+  "adapters.mcp",
+]
+
+[tool.setuptools.package-dir]
+control_kernel = "src/control_kernel"
+agentctl = "src/agentctl"
+agentd = "src/agentd"
+agent_sandbox = "src/agent_sandbox"
+adapters = "adapters"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = [
+  "volume: parametrized sweep; one assertion per parameter (select with -m volume)",
+  "bench: latency budget checks; skip with -m 'not bench' on slow CI",
+]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["control_kernel", "agentctl", "agentd", "agent_sandbox"]
+warn_unused_ignores = true
+show_error_codes = true

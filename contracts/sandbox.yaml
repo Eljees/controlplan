@@ -1,0 +1,37 @@
+apiVersion: controlplan.io/v1
+kind: SandboxContract
+metadata:
+  id: sandbox:default-coding
+spec:
+  level: S1
+  filesystem:
+    workspace: read_write
+    host_home: hidden
+    read_only:
+      - /usr
+      - /bin
+      - /lib
+      - /lib64
+      - /sbin
+    hidden:
+      - ~/.ssh
+      - ~/.aws
+      - ~/.config
+      - ~/.gnupg
+      - ~/.npmrc
+  network:
+    default: deny
+  processes:
+    isolated: true
+    max: 128
+  resources:
+    cpu: "4"
+    memory: 8Gi
+    disk: 10Gi
+  environment:
+    inherit: false
+  secrets: []
+  devices:
+    default: deny
+  git:
+    mode: worktree

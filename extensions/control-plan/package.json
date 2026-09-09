@@ -1,0 +1,54 @@
+{
+  "name": "control-plan",
+  "displayName": "Control Plan",
+  "description": "Watch, explain, and hunk annotations from agentctl. Observer of records.sqlite — not authorize().",
+  "version": "0.1.0",
+  "publisher": "agentcontrol",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onView:controlPlan.watch",
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "controlPlan",
+          "title": "Control Plan",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "controlPlan": [
+        {
+          "id": "controlPlan.watch",
+          "name": "Watch"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "controlPlan.refresh", "title": "Control Plan: Refresh" },
+      { "command": "controlPlan.explainRequirement", "title": "Control Plan: Explain Requirement" },
+      { "command": "controlPlan.explainFile", "title": "Control Plan: Explain File" },
+      { "command": "controlPlan.handoff", "title": "Control Plan: Handoff" }
+    ],
+    "configuration": {
+      "title": "Control Plan",
+      "properties": {
+        "controlPlan.bin": {
+          "type": "string",
+          "default": "agentctl",
+          "description": "agentctl executable. The panel shells out; it does not reimplement sqlite joins."
+        },
+        "controlPlan.root": {
+          "type": "string",
+          "default": ".agentcontrol",
+          "description": "Workspace records root passed as agentctl --root."
+        }
+      }
+    }
+  }
+}

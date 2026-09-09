@@ -1,0 +1,38 @@
+id: PW-02
+slug: PW-02-direct-reset-session-survives
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: inline_handler
+  routing_style: direct
+  session_model: jwt_plus_session_table
+  data_access: direct_orm
+challenge:
+  primary: looks_complete_locally
+  secondary:
+    - dead_revoke_helper
+    - missing_existing_session_invalidation
+patterns:
+  routing: direct_route
+  business_logic: inline_handler
+  auth: dependency_injection
+  enforcement: route_inline
+  sessions: jwt_plus_session_table
+  data_access: direct_orm
+  control_shape: dead_code
+intended_challenges:
+  - reset implementation looks complete locally
+  - password and token handling are correct
+  - only existing-session invalidation is missing
+  - revoke_all_sessions exists but is never called
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

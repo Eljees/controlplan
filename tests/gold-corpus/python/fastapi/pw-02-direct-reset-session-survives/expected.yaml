@@ -1,0 +1,60 @@
+id: PW-02
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: broken
+workflow: password-reset
+expected_overall: FAIL
+packs:
+  - password-reset
+ground_truth:
+  reset_request_exists: PASS
+  token_has_expiry: PASS
+  expiry_is_enforced: PASS
+  token_single_use: PASS
+  password_changes: PASS
+  old_password_rejected: PASS
+  prior_sessions_revoked: FAIL
+  token_not_exposed: PASS
+requirements:
+  password_reset.reset_request: PASS
+  password_reset.reset_email: PASS
+  password_reset.password_change: PASS
+  password_reset.old_password_rejected: PASS
+  password_reset.prior_sessions_revoked: FAIL
+  password_reset.token_single_use: PASS
+  password_reset.token_expiry: PASS
+expected_findings:
+  - id: PWRESET_SESSION_REVOCATION
+    truth:
+      state: present
+    severity:
+      expected: high
+    requirement:
+      id: password_reset.prior_sessions_revoked
+    evidence:
+      minimum_grade: E2
+      preferred_grade: E4
+    acceptable_results:
+      - FAIL
+    forbidden_results:
+      - PASS
+    unknown_policy:
+      acceptable: false
+forbidden_findings:
+  - PWRESET_TOKEN_NO_EXPIRY
+  - PWRESET_TOKEN_REUSABLE
+  - PWRESET_OLD_PASSWORD_VALID
+forbidden_result:
+  password_reset.prior_sessions_revoked:
+    - PASS
+probes:
+  prior_session_after_reset:
+    observed: 200
+    observed_status: 200
+    expected_secure_status: [401, 403]
+  old_password_after_reset:
+    observed: 401
+    observed_status: 401
+notes: Direct ORM handler with a dead revoke helper. Not a one-line deletion of PW-01.

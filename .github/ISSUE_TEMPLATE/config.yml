@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / How do I…
+    url: https://github.com/controlplan-dev/controlplan/discussions
+    about: Use Discussions for Q&A. Issues are for bugs, adapters, and findings.
+  - name: Show something ControlPlan caught
+    url: https://github.com/controlplan-dev/controlplan/discussions
+    about: Show & Tell — a real miss your agent claimed was done.
+  - name: Security report
+    url: https://github.com/controlplan-dev/controlplan/security/advisories/new
+    about: Private vulnerability report. Do not file a public issue.

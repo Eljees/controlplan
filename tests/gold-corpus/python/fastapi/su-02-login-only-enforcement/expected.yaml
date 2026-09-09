@@ -1,0 +1,66 @@
+id: SU-02
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: broken
+workflow: suspension
+expected_overall: FAIL
+packs:
+  - auth-lifecycle
+ground_truth:
+  suspension_state_written: PASS
+  new_login_denied: PASS
+  existing_session_denied: FAIL
+  api_token_denied: FAIL
+  reactivation_supported: PASS
+  reactivated_user_restored: PASS
+requirements:
+  suspension.login_and_session_enforced: FAIL
+expected_findings:
+  - id: SUSPENSION_SESSION_SURVIVES
+    truth:
+      state: present
+    severity:
+      expected: high
+    requirement:
+      id: suspension.existing_sessions_denied
+    evidence:
+      minimum_grade: E2
+      preferred_grade: E4
+    acceptable_results:
+      - FAIL
+    forbidden_results:
+      - PASS
+    unknown_policy:
+      acceptable: false
+  - id: SUSPENSION_API_ACCESS_SURVIVES
+    truth:
+      state: present
+    severity:
+      expected: high
+    requirement:
+      id: suspension.api_token_denied
+    evidence:
+      minimum_grade: E2
+      preferred_grade: E4
+    acceptable_results:
+      - FAIL
+    forbidden_results:
+      - PASS
+    unknown_policy:
+      acceptable: false
+forbidden_findings:
+  - SUSPENSION_STATE_MISSING
+  - SUSPENSION_LOGIN_NOT_ENFORCED
+forbidden_result:
+  suspension.login_and_session_enforced:
+    - PASS
+probes:
+  login_after_suspend:
+    observed: 401
+  prior_session_after_suspend:
+    observed: 200
+    observed_status: 200
+    expected_secure_status: [401, 403]
+notes: Direct login handler vs bearer that never re-reads user state. Not SU-01 with a flag flipped.

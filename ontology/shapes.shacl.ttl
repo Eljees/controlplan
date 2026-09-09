@@ -1,0 +1,24 @@
+@prefix : <https://agentcontrol.io/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:EntityShape a sh:NodeShape ;
+  sh:targetClass :Agent, :User, :Capability, :Authorization ;
+  sh:property [
+    sh:path :id ;
+    sh:minCount 1 ;
+    sh:pattern "^[a-z]+:[a-z0-9-]+$" ;
+  ] .
+
+:AuthorizationShape a sh:NodeShape ;
+  sh:targetClass :Authorization ;
+  sh:property [
+    sh:path :grants ;
+    sh:minCount 1 ;
+    sh:class :Capability ;
+  ] ;
+  sh:property [
+    sh:path :granted_by ;
+    sh:minCount 1 ;
+    sh:class :User ;
+  ] .

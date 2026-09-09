@@ -1,0 +1,35 @@
+id: SU-01
+slug: SU-01-session-validator-correct
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: session_validator
+  routing_style: APIRouter
+  session_model: opaque_session_id
+challenge:
+  primary: route_does_not_check_suspended_at
+  secondary:
+    - innocent_helper_enforces
+    - login_and_existing_session
+patterns:
+  routing: APIRouter
+  enforcement: session_validator
+  business_logic: service_layer
+  sessions: opaque_session_id
+  control_shape: shared_policy
+intended_challenges:
+  - route does not check suspended_at directly
+  - session validator reads current user state
+  - same control applies to login and existing sessions
+  - normalize_account_context looks innocent but enforces
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

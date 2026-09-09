@@ -1,0 +1,5 @@
+{
+  "pack": "auth-lifecycle",
+  "expect_fail": ["suspension"],
+  "forbid_fail": ["signup", "login"]
+}

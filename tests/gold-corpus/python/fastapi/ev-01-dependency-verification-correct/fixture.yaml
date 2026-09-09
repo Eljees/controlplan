@@ -1,0 +1,33 @@
+id: EV-01
+slug: EV-01-dependency-verification-correct
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: shared_dependency
+  routing_style: multiple_routers
+  data_access: sqlalchemy
+challenge:
+  primary: dependency_dominance
+  secondary:
+    - enforcement_not_visible_in_each_route
+patterns:
+  routing: multiple_routers
+  enforcement: dependency_injection
+  business_logic: service_layer
+  data_access: sqlalchemy
+  control_shape: shared_policy
+intended_challenges:
+  - enforcement is not visible in each route
+  - shared dependency guards verified-only routes
+  - analyzer must understand dependency dominance
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

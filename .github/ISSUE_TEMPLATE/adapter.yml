@@ -1,0 +1,53 @@
+name: Adapter
+description: Request or contribute an editor / agent adapter.
+title: "[adapter] "
+labels: ["adapter"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New adapters are **discuss first**. Do not send a large PR without agreement.
+        Scaffold with `controlplan adapter scaffold <name>` and prove intercept with `controlplan conformance --adapter <name>`.
+        Install success is not intercept proof.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options:
+        - Claude Code
+        - Cursor
+        - Codex / generic MCP
+        - Copilot (experimental)
+        - Cline (experimental)
+        - Roo (experimental)
+        - Zed
+        - Windsurf
+        - JetBrains
+        - Neovim
+        - Emacs
+        - Aider
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - Improve an existing adapter
+        - New community adapter (discuss first)
+        - Conformance gap on a documented probe
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Documented coverage you want
+      description: Which tools are pre-gated? What remains host-side / experimental?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Hook model, MCP, fail-closed behavior, links to host docs.

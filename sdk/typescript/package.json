@@ -1,0 +1,21 @@
+{
+  "name": "@agentcontrol/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for the local agent control floor. authorize() uses compiled state only — no OWL, no network.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

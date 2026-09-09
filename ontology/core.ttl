@@ -1,0 +1,24 @@
+@prefix : <https://agentcontrol.io/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+: a owl:Ontology ;
+  rdfs:label "Agent Control core ontology" ;
+  rdfs:comment "Nine kinds. OWL-RL is off the authorize hot path." .
+
+:User a owl:Class .
+:Agent a owl:Class .
+:Role a owl:Class .
+:Capability a owl:Class .
+:Commitment a owl:Class .
+:Artifact a owl:Class .
+:Session a owl:Class .
+:Collective a owl:Class .
+:Authorization a owl:Class .
+
+:serves a owl:ObjectProperty ; rdfs:domain :Agent ; rdfs:range :User .
+:grants a owl:ObjectProperty ; rdfs:domain :Authorization ; rdfs:range :Capability .
+:granted_by a owl:ObjectProperty ; rdfs:domain :Authorization ; rdfs:range :User .
+:scoped_to a owl:ObjectProperty ; rdfs:domain :Authorization .
+:delegated_by a owl:ObjectProperty ; rdfs:domain :Agent ; rdfs:range :Agent .

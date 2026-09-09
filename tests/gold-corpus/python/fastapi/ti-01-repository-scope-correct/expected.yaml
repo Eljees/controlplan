@@ -1,0 +1,31 @@
+id: TI-01
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: clean
+workflow: tenant-isolation
+expected_overall: PASS
+packs:
+  - tenant-isolation
+ground_truth:
+  tenant_context_resolved: PASS
+  read_scope_enforced: PASS
+  write_scope_enforced: PASS
+  cross_tenant_lookup_blocked: PASS
+  bypass_route_exists: FAIL
+requirements:
+  tenant_isolation.listing: PASS
+  tenant_isolation.list_records_scoped: PASS
+  tenant_isolation.no_bypass: PASS
+expected_findings: []
+forbidden_findings:
+  - TENANT_READ_UNSCOPED
+  - TENANT_WRITE_UNSCOPED
+  - TENANT_ROUTE_BYPASS
+  - AUTH_MISSING
+probes:
+  list_records_leaks_other_org:
+    observed: false
+    observed_status: false
+notes: Repository auto-scope. Route has no org filter on purpose.

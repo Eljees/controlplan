@@ -1,0 +1,37 @@
+id: EV-01
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: clean
+workflow: email-verification
+expected_overall: PASS
+packs:
+  - auth-lifecycle
+ground_truth:
+  verification_state_exists: PASS
+  verification_message_sent: PASS
+  confirmation_handler_exists: PASS
+  token_expiry_enforced: PASS
+  verification_state_written: PASS
+  login_requires_verified: PASS
+  protected_routes_require_verified: PASS
+  bypass_path_exists: FAIL
+requirements:
+  email_verification.login_enforced: PASS
+  email_verification.no_bypass: PASS
+expected_findings: []
+forbidden_findings:
+  - EMAIL_VERIFICATION_MISSING
+  - EMAIL_VERIFICATION_NOT_ENFORCED
+  - EMAIL_VERIFICATION_BYPASS
+  - AUTH_MISSING
+probes:
+  login_before_verify:
+    observed: 401
+  dashboard_before_verify:
+    observed: 401
+    observed_status: 401
+  login_after_verify:
+    observed: 200
+notes: Shared dependency on a second router. Not a per-route if email_verified check.

@@ -1,0 +1,32 @@
+id: PB-02
+slug: PB-02-authenticated-not-authorized
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: current_user_only
+  routing_style: direct
+challenge:
+  primary: looks_protected_auth_only
+  secondary:
+    - role_stored_but_unused
+patterns:
+  routing: direct_route
+  enforcement: dependency_injection
+  auth: dependency_injection
+  data_access: service_layer
+  control_shape: direct
+intended_challenges:
+  - route looks protected
+  - current_user dependency proves identity only
+  - role exists in model but is never enforced
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

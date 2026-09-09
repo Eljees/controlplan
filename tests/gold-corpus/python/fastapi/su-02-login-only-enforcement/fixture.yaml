@@ -1,0 +1,36 @@
+id: SU-02
+slug: SU-02-login-only-enforcement
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: login_handler
+  routing_style: direct
+  session_model: bearer_token
+  data_access: direct_orm
+challenge:
+  primary: state_exists_but_not_globally_enforced
+  secondary:
+    - login_vs_existing_session
+    - write_vs_enforce
+patterns:
+  routing: direct_route
+  enforcement: route_inline
+  business_logic: mixed_inline_and_service
+  sessions: bearer_token
+  data_access: direct_orm
+  control_shape: direct
+intended_challenges:
+  - suspended_at exists
+  - login explicitly checks suspension
+  - existing bearer/session validation does not re-check state
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

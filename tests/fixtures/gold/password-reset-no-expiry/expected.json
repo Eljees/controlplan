@@ -1,0 +1,5 @@
+{
+  "pack": "password-reset",
+  "expect_fail": ["token-expiry"],
+  "forbid_fail": ["reset-request", "token-single-use", "reset-session-revoke"]
+}

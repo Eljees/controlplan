@@ -1,0 +1,20 @@
+title: "[show] "
+labels: ["show-and-tell"]
+body:
+  - type: markdown
+    attributes:
+      value: Show something ControlPlan caught that the agent claimed was done. No secrets, no customer source.
+  - type: textarea
+    id: story
+    attributes:
+      label: What happened
+      description: Agent claim, verification result, evidence, whether FIX REMAINING closed it.
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Agent
+      options: [Claude Code, Cursor, Codex / MCP, Other]
+    validations:
+      required: true

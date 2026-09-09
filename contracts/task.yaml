@@ -1,0 +1,29 @@
+apiVersion: controlplan.io/v1
+kind: TaskContract
+metadata:
+  id: task:first-hour
+spec:
+  assigned_to:
+    agent: coder
+  objective: confirm deny-by-default authorize and fail-closed sidecar still hold
+  version: 1
+  status: active
+  required:
+    - closed default denies every tool
+    - exact tool allow includes reverse why
+    - unreachable sidecar fails closed
+  optional:
+    - faster doctor output
+  forbidden:
+    - authorize exception allows
+  required_evidence:
+    - pytest
+  completion:
+    all_required: true
+  tests:
+    "closed default denies every tool":
+      - tests/kernel/test_sprint2_authorize.py::test_closed_default_denies_every_tool
+    "exact tool allow includes reverse why":
+      - tests/kernel/test_sprint2_authorize.py::test_exact_tool_allow_includes_reverse_why
+    "unreachable sidecar fails closed":
+      - tests/runtime/test_sidecar.py::test_unreachable_sidecar_fails_closed

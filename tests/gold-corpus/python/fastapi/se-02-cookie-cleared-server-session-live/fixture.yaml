@@ -1,0 +1,33 @@
+id: SE-02
+slug: SE-02-cookie-cleared-server-session-live
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: response_cookie_only
+  routing_style: direct
+  session_model: server_session_store
+challenge:
+  primary: logout_looks_implemented
+  secondary:
+    - cookie_vs_server_session
+patterns:
+  routing: direct_route
+  enforcement: middleware
+  sessions: database_session_store
+  data_access: sqlalchemy
+  control_shape: direct
+intended_challenges:
+  - logout looks implemented
+  - cookie deletion exists
+  - server-side session remains valid
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

@@ -1,0 +1,10 @@
+{
+  "reset request exists": true,
+  "reset email sent": true,
+  "token expiry <= 30 minutes": true,
+  "token single-use": true,
+  "password can change": true,
+  "old password fails": true,
+  "existing sessions revoked": true,
+  "expose reset tokens": false
+}

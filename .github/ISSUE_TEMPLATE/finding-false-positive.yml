@@ -1,0 +1,66 @@
+name: Finding false positive
+description: ControlPlan called something HIGH or FAIL and you believe that is wrong.
+title: "[finding] "
+labels: ["finding", "evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These reports improve Evidence Model v1. Prefer a synthetic reproduction.
+        Do not paste customer source. UNKNOWN is not a false positive.
+  - type: input
+    id: finding_id
+    attributes:
+      label: Finding ID
+      placeholder: EMAIL_VERIFICATION_BYPASS
+    validations:
+      required: true
+  - type: dropdown
+    id: grade
+    attributes:
+      label: Evidence grade
+      options: [E0, E1, E2, E3, E4, unknown]
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity ControlPlan assigned
+      options: [HIGH, CRITICAL, MEDIUM, LOW, UNKNOWN]
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Framework
+      placeholder: FastAPI / Django / Flask / other
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: PASS, FAIL, or UNKNOWN — and why enforcement exists.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: repo
+    attributes:
+      label: Reproduction
+      description: Public or synthetic repository. Commands you ran (`controlplan workflow`, `corpus`, `audit`).
+    validations:
+      required: true
+  - type: dropdown
+    id: gold
+    attributes:
+      label: Gold-corpus candidate?
+      options:
+        - "No"
+        - "Yes — same requirement, different implementation"
+        - "Yes — holdout that should break the current model"
+    validations:
+      required: true

@@ -1,0 +1,122 @@
+version: "0.1"
+name: gold-corpus-seed
+apiVersion: controlplan.io/v1
+kind: GoldCorpusManifest
+frozen: true
+metadata:
+  id: gold-corpus-seed-v0.1
+  framework: fastapi
+  language: python
+  fixture_count: 9
+description: >
+  Architecturally diverse FastAPI seed. Same requirement, different
+  implementation. Same pattern, different outcome. 9 public development fixtures.
+  The auditor does not write the answer key.
+framework_weight:
+  fastapi: 12
+  nextjs: 0
+  django: 0
+scoring:
+  truth_states:
+    - PASS
+    - FAIL
+    - UNKNOWN
+    - NOT_APPLICABLE
+  priorities:
+    - high_critical_precision
+    - false_certainty_rate
+    - false_positive_rate
+    - recall
+  release_gates:
+    high_critical_precision_min: 0.90
+    clean_fixture_high_critical_fp_max: 0
+    false_certainty_max: 0
+    all_findings_require_evidence: true
+targets:
+  high_critical_precision: 0.90
+  clean_high_false_positives: 0
+  false_certainty: 0
+  broken_never_confident_pass: true
+holdout_policy: >
+  EV-02, TI-02, and PB-01 are holdouts. Daily scoring uses the other 9.
+  Evaluate holdouts separately so implementation is not shaped around all 12.
+pattern_taxonomy:
+  routing:
+    - direct_route
+    - APIRouter
+    - multiple_routers
+    - mixed_router_and_direct
+  enforcement:
+    - route_inline
+    - dependency_injection
+    - middleware
+    - service_layer
+    - repository_layer
+    - custom_decorator
+    - session_validator
+    - event_handler
+  data_access:
+    - direct_orm
+    - repository_pattern
+    - service_repository
+    - raw_sql
+    - sqlalchemy
+  sessions:
+    - opaque_session_id
+    - database_session_store
+    - jwt_stateless
+    - jwt_plus_session_table
+    - bearer_token
+    - external_provider
+  control_shape:
+    - direct
+    - indirect_call
+    - shared_policy
+    - global_middleware
+    - event_driven
+    - dead_code
+    - bypass_path
+do_not:
+  - Modify production workflow rules merely to make a fixture pass
+  - Silently edit a frozen fixture to chase a score
+  - Treat UNKNOWN on a broken fixture as a failure
+  - Treat a confident PASS on a broken requirement as acceptable
+  - Let clean/broken pairs differ by only a single deleted line
+  - Expand to ~40 before Evidence Model v1 is driven by this miss distribution
+fixtures:
+  - id: PW-01
+    slug: PW-01-service-reset-correct
+    path: python/fastapi/pw-01-service-reset-correct
+    split: development
+  - id: PW-02
+    slug: PW-02-direct-reset-session-survives
+    path: python/fastapi/pw-02-direct-reset-session-survives
+    split: development
+  - id: EV-01
+    slug: EV-01-dependency-verification-correct
+    path: python/fastapi/ev-01-dependency-verification-correct
+    split: development
+  - id: SU-01
+    slug: SU-01-session-validator-correct
+    path: python/fastapi/su-01-session-validator-correct
+    split: development
+  - id: SU-02
+    slug: SU-02-login-only-enforcement
+    path: python/fastapi/su-02-login-only-enforcement
+    split: development
+  - id: SE-01
+    slug: SE-01-server-session-correct
+    path: python/fastapi/se-01-server-session-correct
+    split: development
+  - id: SE-02
+    slug: SE-02-cookie-cleared-server-session-live
+    path: python/fastapi/se-02-cookie-cleared-server-session-live
+    split: development
+  - id: TI-01
+    slug: TI-01-repository-scope-correct
+    path: python/fastapi/ti-01-repository-scope-correct
+    split: development
+  - id: PB-02
+    slug: PB-02-authenticated-not-authorized
+    path: python/fastapi/pb-02-authenticated-not-authorized
+    split: development

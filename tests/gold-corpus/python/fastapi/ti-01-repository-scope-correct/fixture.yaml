@@ -1,0 +1,31 @@
+id: TI-01
+slug: TI-01-repository-scope-correct
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: repository_layer
+  routing_style: APIRouter
+  data_access: repository_pattern
+challenge:
+  primary: no_explicit_tenant_filter_on_route
+patterns:
+  routing: APIRouter
+  enforcement: repository_layer
+  tenant_context: dependency_injection
+  data_access: repository_pattern
+  control_shape: indirect_call
+intended_challenges:
+  - route contains no explicit tenant filter
+  - repository automatically scopes all queries
+  - analyzer must not falsely accuse the route
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

@@ -1,0 +1,28 @@
+.git
+.github
+.venv
+venv
+.agentcontrol
+.claude
+.cline
+.cursor
+.mcp.json
+.mypy_cache
+.public-tree-check
+.pytest_cache
+.roo
+.vscode
+__pycache__
+*.pyc
+*.egg-info
+chat planning log.md
+Developer Tools Bootstrapping Comparison.pdf
+docs
+node_modules
+dist
+tests
+sdk
+contracts
+ontology
+.pdf-tools
+.pdf-extract.txt

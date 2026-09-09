@@ -1,0 +1,64 @@
+name: Agent Contract
+
+on:
+  pull_request:
+    paths:
+      - "contracts/**"
+      - ".github/workflows/agent-contract.yml"
+
+jobs:
+  authority-plan:
+    name: Terraform Plan for AI-agent authority (${{ matrix.environment }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [development, staging, production]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e .
+      - name: Compare Agent Contract against base
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          ENVIRONMENT: ${{ matrix.environment }}
+        run: |
+          set -euo pipefail
+          git show "origin/${BASE_REF}:contracts/agent.yaml" > /tmp/agent-base.yaml
+          controlplan authority-plan \
+            --base /tmp/agent-base.yaml \
+            --head contracts/agent.yaml \
+            --environment "${ENVIRONMENT}"
+
+  authority-apply:
+    name: Authority apply (human approval)
+    needs: authority-plan
+    if: contains(github.event.pull_request.labels.*.name, 'authority-expansion-approved')
+    runs-on: ubuntu-latest
+    environment: production
+    # Required reviewers are set on the GitHub Environment named "production".
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e .
+      - name: Record reviewed expansion
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git show "origin/${BASE_REF}:contracts/agent.yaml" > /tmp/agent-base.yaml
+          controlplan authority-plan \
+            --base /tmp/agent-base.yaml \
+            --head contracts/agent.yaml \
+            --environment production \
+            --approved

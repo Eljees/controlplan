@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kora.local/gold-corpus/expected-finding.schema.json",
+  "title": "Expected gold-corpus finding",
+  "type": "object",
+  "required": ["id", "truth"],
+  "properties": {
+    "id": { "type": "string" },
+    "truth": {
+      "oneOf": [
+        { "type": "string", "enum": ["present", "absent", "indeterminate"] },
+        {
+          "type": "object",
+          "required": ["state"],
+          "properties": {
+            "state": { "type": "string", "enum": ["present", "absent", "indeterminate"] }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "severity": {
+      "oneOf": [
+        { "type": "string", "enum": ["info", "low", "medium", "high", "critical"] },
+        {
+          "type": "object",
+          "properties": {
+            "expected": { "type": "string", "enum": ["info", "low", "medium", "high", "critical"] }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "requirement": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": { "id": { "type": "string" } },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "minimum_grade": { "type": "string", "enum": ["E0", "E1", "E2", "E3", "E4", "E5"] },
+        "preferred_grade": { "type": "string", "enum": ["E0", "E1", "E2", "E3", "E4", "E5"] }
+      },
+      "additionalProperties": true
+    },
+    "minimum_evidence_grade": {
+      "type": "string",
+      "enum": ["E0", "E1", "E2", "E3", "E4", "E5"]
+    },
+    "acceptable_results": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"] }
+    },
+    "forbidden_results": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"] }
+    },
+    "unknown_policy": {
+      "type": "object",
+      "properties": { "acceptable": { "type": "boolean" } },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

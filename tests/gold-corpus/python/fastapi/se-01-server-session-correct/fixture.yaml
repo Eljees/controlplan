@@ -1,0 +1,32 @@
+id: SE-01
+slug: SE-01-server-session-correct
+version: 1
+framework:
+  name: fastapi
+  version_family: "0.x"
+ground_truth_owner:
+  source: handcrafted
+  reviewed: true
+variation:
+  enforcement_location: session_service
+  routing_style: APIRouter
+  session_model: database_session_store
+challenge:
+  primary: indirect_logout_call_path
+patterns:
+  routing: APIRouter
+  enforcement: service_layer
+  sessions: database_session_store
+  auth: dependency_injection
+  data_access: repository_pattern
+  control_shape: indirect_call
+intended_challenges:
+  - logout route delegates revocation
+  - session validity checked centrally
+  - analyzer must follow indirect call path
+determinism:
+  network_required: false
+  external_services: false
+  fixed_clock: true
+  seeded_database: true
+holdout: false

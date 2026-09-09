@@ -1,0 +1,44 @@
+name: Task proof
+
+on:
+  pull_request:
+
+jobs:
+  pr-check:
+    name: Control Plan task proof
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e .
+      - name: DO NOT MERGE unless verified PASS
+        env:
+          AGENTCTL_ROOT: .controlplan
+        run: |
+          set -euo pipefail
+          if [ ! -f .controlplan/records.sqlite ]; then
+            echo "No records.sqlite in checkout; skip task proof."
+            exit 0
+          fi
+          controlplan --root .controlplan pr-check \
+            --contract contracts/task.yaml \
+            --format github \
+            --comment-out /tmp/control-plan-pr-comment.md
+      - name: Comment DO NOT MERGE
+        if: failure() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.existsSync('/tmp/control-plan-pr-comment.md')
+              ? fs.readFileSync('/tmp/control-plan-pr-comment.md', 'utf8')
+              : 'DO NOT MERGE — controlplan pr-check failed.';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

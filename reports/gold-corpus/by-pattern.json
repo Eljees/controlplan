@@ -1,0 +1,293 @@
+{
+  "by_pattern": {
+    "routing:APIRouter": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 14
+    },
+    "business_logic:service_layer": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 10
+    },
+    "auth:dependency_injection": {
+      "precision": 100.0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 16
+    },
+    "enforcement:service_layer": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 10
+    },
+    "sessions:database_session_store": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 12
+    },
+    "data_access:repository_pattern": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 13
+    },
+    "control_shape:indirect_call": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 13
+    },
+    "routing:direct_route": {
+      "precision": 100.0,
+      "true_positive": 4,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 8
+    },
+    "business_logic:inline_handler": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 6
+    },
+    "enforcement:route_inline": {
+      "precision": 100.0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 6
+    },
+    "sessions:jwt_plus_session_table": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 6
+    },
+    "data_access:direct_orm": {
+      "precision": 100.0,
+      "true_positive": 2,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 6
+    },
+    "control_shape:dead_code": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 6
+    },
+    "routing:multiple_routers": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 2
+    },
+    "enforcement:dependency_injection": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 2
+    },
+    "data_access:sqlalchemy": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 4
+    },
+    "control_shape:shared_policy": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 3
+    },
+    "enforcement:session_validator": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 1
+    },
+    "sessions:opaque_session_id": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 1
+    },
+    "business_logic:mixed_inline_and_service": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 0
+    },
+    "sessions:bearer_token": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 0
+    },
+    "control_shape:direct": {
+      "precision": 100.0,
+      "true_positive": 3,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 2
+    },
+    "enforcement:middleware": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 2
+    },
+    "enforcement:repository_layer": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 3
+    },
+    "tenant_context:dependency_injection": {
+      "precision": null,
+      "true_positive": 0,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 3
+    },
+    "data_access:service_layer": {
+      "precision": 100.0,
+      "true_positive": 1,
+      "false_positive": 0,
+      "miss_unknown": 0,
+      "conservative": 0,
+      "true_negative": 0
+    }
+  },
+  "by_workflow": {
+    "email-verification": {
+      "tn": 2
+    },
+    "password-reset": {
+      "tn": 13,
+      "tp": 1
+    },
+    "privilege-boundary": {
+      "tp": 1
+    },
+    "session-lifecycle": {
+      "tn": 5,
+      "tp": 1
+    },
+    "suspension": {
+      "tn": 1,
+      "tp": 1
+    },
+    "tenant-isolation": {
+      "tn": 3
+    }
+  },
+  "by_requirement": {
+    "email_verification.login_enforced": {
+      "tn": 1
+    },
+    "email_verification.no_bypass": {
+      "tn": 1
+    },
+    "password_reset.old_password_rejected": {
+      "tn": 2
+    },
+    "password_reset.password_change": {
+      "tn": 2
+    },
+    "password_reset.prior_sessions_revoked": {
+      "tn": 1,
+      "tp": 1
+    },
+    "password_reset.reset_email": {
+      "tn": 2
+    },
+    "password_reset.reset_request": {
+      "tn": 2
+    },
+    "password_reset.token_expiry": {
+      "tn": 2
+    },
+    "password_reset.token_single_use": {
+      "tn": 2
+    },
+    "privilege_boundary.admin_role": {
+      "tp": 1
+    },
+    "session_lifecycle.email_verified": {
+      "tn": 2
+    },
+    "session_lifecycle.login": {
+      "tn": 2
+    },
+    "session_lifecycle.logout_revokes": {
+      "tn": 1,
+      "tp": 1
+    },
+    "suspension.login_and_session_enforced": {
+      "tn": 1,
+      "tp": 1
+    },
+    "tenant_isolation.list_records_scoped": {
+      "tn": 1
+    },
+    "tenant_isolation.listing": {
+      "tn": 1
+    },
+    "tenant_isolation.no_bypass": {
+      "tn": 1
+    }
+  },
+  "by_taxonomy": {},
+  "weakest_resolution": []
+}

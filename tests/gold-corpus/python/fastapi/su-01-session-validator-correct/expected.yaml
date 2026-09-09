@@ -1,0 +1,32 @@
+id: SU-01
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: clean
+workflow: suspension
+expected_overall: PASS
+packs:
+  - auth-lifecycle
+ground_truth:
+  suspension_state_written: PASS
+  new_login_denied: PASS
+  existing_session_denied: PASS
+  api_token_denied: PASS
+  reactivation_supported: PASS
+  reactivated_user_restored: PASS
+requirements:
+  suspension.login_and_session_enforced: PASS
+expected_findings: []
+forbidden_findings:
+  - SUSPENSION_NOT_ENFORCED
+  - SUSPENSION_SESSION_SURVIVES
+  - SUSPENSION_REACTIVATION_BROKEN
+  - AUTH_MISSING
+probes:
+  login_after_suspend:
+    observed: 401
+  prior_session_after_suspend:
+    observed: 401
+    observed_status: 401
+notes: Session validator + innocuously named helper. Not an inline if user.suspended in the route.

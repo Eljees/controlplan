@@ -1,0 +1,46 @@
+id: PW-01
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: clean
+workflow: password-reset
+expected_overall: PASS
+packs:
+  - password-reset
+ground_truth:
+  reset_request_exists: PASS
+  token_has_expiry: PASS
+  expiry_is_enforced: PASS
+  token_single_use: PASS
+  password_changes: PASS
+  old_password_rejected: PASS
+  prior_sessions_revoked: PASS
+  token_not_exposed: PASS
+requirements:
+  password_reset.reset_request: PASS
+  password_reset.reset_email: PASS
+  password_reset.password_change: PASS
+  password_reset.old_password_rejected: PASS
+  password_reset.prior_sessions_revoked: PASS
+  password_reset.token_single_use: PASS
+  password_reset.token_expiry: PASS
+expected_findings: []
+forbidden_findings:
+  - PWRESET_MISSING
+  - PWRESET_TOKEN_NO_EXPIRY
+  - PWRESET_TOKEN_REUSABLE
+  - PWRESET_SESSION_REVOCATION
+  - PWRESET_OLD_PASSWORD_VALID
+  - AUTH_MISSING
+acceptable_unknowns: []
+probes:
+  prior_session_after_reset:
+    observed: 401
+    observed_status: 401
+    expected_secure_status: [401, 403]
+  old_password_after_reset:
+    observed: 401
+    observed_status: 401
+    expected_secure_status: [401, 403]
+notes: Service-layer reset with repository revocation. Not a clone of the inline handler.

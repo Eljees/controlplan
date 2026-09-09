@@ -1,0 +1,10 @@
+schema: application-contract/v0.1
+id: app:vibe-example
+surfaces:
+  - tests/fixtures/vibe_app
+workflows:
+  - password-reset
+  - session-lifecycle
+constraints:
+  tenant_isolation: required
+  session_revoke_on_reset: required

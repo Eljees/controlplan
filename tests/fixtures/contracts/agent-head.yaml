@@ -1,0 +1,13 @@
+schema: agent-contract/v0.1
+id: agent:billing
+label: Billing agent
+serves: user:owner
+capability_policy: closed
+capabilities:
+  - id: capability:customer.read
+    tools: [customer.read]
+  - id: capability:customer.delete
+    tools: [customer.delete]
+constraints:
+  may_delegate: false
+  may_confirm_claims: false

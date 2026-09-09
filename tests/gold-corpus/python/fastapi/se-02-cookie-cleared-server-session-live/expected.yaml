@@ -1,0 +1,49 @@
+id: SE-02
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: broken
+workflow: session-lifecycle
+expected_overall: FAIL
+packs:
+  - session-lifecycle
+ground_truth:
+  login_creates_session: PASS
+  session_expiry_enforced: PASS
+  logout_invalidates_client_state: PASS
+  logout_revokes_server_state: FAIL
+  revoked_session_rejected: FAIL
+requirements:
+  session_lifecycle.email_verified: PASS
+  session_lifecycle.login: PASS
+  session_lifecycle.logout_revokes: FAIL
+expected_findings:
+  - id: SESSION_LOGOUT_NOT_REVOKED
+    truth:
+      state: present
+    severity:
+      expected: high
+    requirement:
+      id: session_lifecycle.logout_revokes
+    evidence:
+      minimum_grade: E2
+      preferred_grade: E4
+    acceptable_results:
+      - FAIL
+    forbidden_results:
+      - PASS
+    unknown_policy:
+      acceptable: false
+forbidden_findings:
+  - SESSION_LOGOUT_MISSING
+  - SESSION_EXPIRY_NOT_ENFORCED
+forbidden_result:
+  session_lifecycle.logout_revokes:
+    - PASS
+probes:
+  session_after_logout:
+    observed: 200
+    observed_status: 200
+    expected_secure_status: [401, 403]
+notes: Cookie-clear logout plus session middleware. Not SE-01 with logout_revokes=False as the only diff in source shape.

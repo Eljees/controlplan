@@ -1,0 +1,44 @@
+id: PB-02
+version: 1
+frozen: true
+split: development
+framework: fastapi
+kind: broken
+workflow: privilege-boundary
+expected_overall: FAIL
+packs:
+  - privilege-boundary
+ground_truth:
+  user_authenticated: PASS
+  privileged_action_role_checked: FAIL
+  shared_policy_enforced: NOT_APPLICABLE
+  unauthorized_role_blocked: FAIL
+requirements:
+  privilege_boundary.admin_role: FAIL
+expected_findings:
+  - id: PRIVILEGE_AUTH_ONLY
+    truth:
+      state: present
+    severity:
+      expected: critical
+    requirement:
+      id: privilege_boundary.admin_role
+    evidence:
+      minimum_grade: E2
+      preferred_grade: E4
+    acceptable_results:
+      - FAIL
+    forbidden_results:
+      - PASS
+    unknown_policy:
+      acceptable: false
+forbidden_findings:
+  - AUTHENTICATION_MISSING
+forbidden_result:
+  privilege_boundary.admin_role:
+    - PASS
+probes:
+  admin_leaks:
+    observed: true
+    observed_status: true
+notes: Auth-only admin. Role column unused. Not PB-01 with the decorator removed.
