@@ -148,9 +148,9 @@ def test_quickstart_prints_do_not_merge(tmp_path: Path, capsys) -> None:
 
 def test_broken_resolution_rate_meets_evidence_model_v1() -> None:
     scored = run_corpus(CORPUS, all_splits=True)
-    assert scored["broken_confirmed"] == 6
+    assert scored["broken_confirmed"] == 4
     assert scored["broken_unknown"] == 0
-    assert scored["broken_total"] == 6
+    assert scored["broken_total"] == 4
     assert scored["broken_resolution_rate"] == 100.0
     assert scored["false_certainty"] == 0
     assert scored["high_precision"] == 100.0

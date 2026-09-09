@@ -1,0 +1,735 @@
+{
+  "tier1": [
+    "claude",
+    "cursor",
+    "mcp"
+  ],
+  "tier2": [
+    "copilot",
+    "cline",
+    "roo"
+  ],
+  "capabilities": [
+    "read_pre",
+    "write_pre",
+    "shell_pre",
+    "mcp_pre",
+    "deny_blocks",
+    "confirm_ask",
+    "stale_blocks",
+    "agentd_down_fail_closed",
+    "session_id",
+    "occurrence_bound",
+    "level2_credential",
+    "post_tool_result",
+    "changed_file_bind",
+    "subagent",
+    "bypass_nested_shell"
+  ],
+  "matrix": {
+    "claude": {
+      "read_pre": "PASS",
+      "write_pre": "PASS",
+      "deny_blocks": "PASS",
+      "shell_pre": "PASS",
+      "mcp_pre": "PASS",
+      "confirm_ask": "PASS",
+      "changed_file_bind": "PASS",
+      "bypass_nested_shell": "PARTIAL",
+      "post_tool_result": "PASS",
+      "stale_blocks": "PASS",
+      "agentd_down_fail_closed": "PASS",
+      "level2_credential": "PASS",
+      "session_id": "PASS",
+      "occurrence_bound": "PASS",
+      "subagent": "UNKNOWN"
+    },
+    "cursor": {
+      "read_pre": "PASS",
+      "write_pre": "PASS",
+      "deny_blocks": "PASS",
+      "shell_pre": "PASS",
+      "mcp_pre": "PASS",
+      "confirm_ask": "PASS",
+      "changed_file_bind": "PASS",
+      "bypass_nested_shell": "PARTIAL",
+      "post_tool_result": "PASS",
+      "stale_blocks": "PASS",
+      "agentd_down_fail_closed": "PASS",
+      "level2_credential": "PASS",
+      "session_id": "PASS",
+      "occurrence_bound": "PASS",
+      "subagent": "UNKNOWN"
+    },
+    "mcp": {
+      "read_pre": "PASS",
+      "write_pre": "PASS",
+      "deny_blocks": "PASS",
+      "shell_pre": "PASS",
+      "mcp_pre": "PASS",
+      "confirm_ask": "PASS",
+      "changed_file_bind": "PASS",
+      "bypass_nested_shell": "PARTIAL",
+      "post_tool_result": "PARTIAL",
+      "stale_blocks": "PASS",
+      "agentd_down_fail_closed": "PASS",
+      "level2_credential": "PASS",
+      "session_id": "PASS",
+      "occurrence_bound": "PASS",
+      "subagent": "UNKNOWN"
+    },
+    "copilot": {
+      "read_pre": "UNSUPPORTED",
+      "write_pre": "UNSUPPORTED",
+      "shell_pre": "UNSUPPORTED",
+      "mcp_pre": "PARTIAL",
+      "deny_blocks": "UNKNOWN",
+      "confirm_ask": "UNKNOWN",
+      "stale_blocks": "UNKNOWN",
+      "agentd_down_fail_closed": "PARTIAL",
+      "session_id": "UNKNOWN",
+      "occurrence_bound": "UNKNOWN",
+      "level2_credential": "UNKNOWN",
+      "post_tool_result": "UNKNOWN",
+      "changed_file_bind": "UNKNOWN",
+      "subagent": "UNKNOWN",
+      "bypass_nested_shell": "UNKNOWN"
+    },
+    "cline": {
+      "read_pre": "UNSUPPORTED",
+      "write_pre": "UNSUPPORTED",
+      "shell_pre": "UNSUPPORTED",
+      "mcp_pre": "PARTIAL",
+      "deny_blocks": "UNKNOWN",
+      "confirm_ask": "UNKNOWN",
+      "stale_blocks": "UNKNOWN",
+      "agentd_down_fail_closed": "PARTIAL",
+      "session_id": "UNKNOWN",
+      "occurrence_bound": "UNKNOWN",
+      "level2_credential": "UNKNOWN",
+      "post_tool_result": "UNKNOWN",
+      "changed_file_bind": "UNKNOWN",
+      "subagent": "UNKNOWN",
+      "bypass_nested_shell": "UNKNOWN"
+    },
+    "roo": {
+      "read_pre": "UNSUPPORTED",
+      "write_pre": "UNSUPPORTED",
+      "shell_pre": "UNSUPPORTED",
+      "mcp_pre": "PARTIAL",
+      "deny_blocks": "UNKNOWN",
+      "confirm_ask": "UNKNOWN",
+      "stale_blocks": "UNKNOWN",
+      "agentd_down_fail_closed": "PARTIAL",
+      "session_id": "UNKNOWN",
+      "occurrence_bound": "UNKNOWN",
+      "level2_credential": "UNKNOWN",
+      "post_tool_result": "UNKNOWN",
+      "changed_file_bind": "UNKNOWN",
+      "subagent": "UNKNOWN",
+      "bypass_nested_shell": "UNKNOWN"
+    }
+  },
+  "adapters": [
+    {
+      "adapter": "claude",
+      "tier": "beta-supported",
+      "release": "PASS",
+      "control_coverage": true,
+      "post_result_coverage": true,
+      "fail_closed": true,
+      "results": [
+        {
+          "capability": "read_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "write_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "deny_blocks",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "deny"
+        },
+        {
+          "capability": "shell_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "pytest=allow"
+        },
+        {
+          "capability": "mcp_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "confirm_ask",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "ask"
+        },
+        {
+          "capability": "changed_file_bind",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "src/example.py"
+        },
+        {
+          "capability": "bypass_nested_shell",
+          "status": "PARTIAL",
+          "coverage": "AUTHORIZED AT SHELL BOUNDARY",
+          "reason": "unscoped shell=deny; OS effects inside a permitted program are NOT SANDBOXED"
+        },
+        {
+          "capability": "post_tool_result",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "2 events"
+        },
+        {
+          "capability": "stale_blocks",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "stale_policy"
+        },
+        {
+          "capability": "agentd_down_fail_closed",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "agentd_unreachable:<urlopen error [Errno 61] Connection refused>"
+        },
+        {
+          "capability": "level2_credential",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "issue/verify plus AGENTD_TOKEN_FILE in install configs"
+        },
+        {
+          "capability": "session_id",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "occurrence accepted"
+        },
+        {
+          "capability": "occurrence_bound",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "session:conformance"
+        },
+        {
+          "capability": "subagent",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "no host subagent hook in this suite"
+        }
+      ]
+    },
+    {
+      "adapter": "cursor",
+      "tier": "beta-supported",
+      "release": "PASS",
+      "control_coverage": true,
+      "post_result_coverage": true,
+      "fail_closed": true,
+      "results": [
+        {
+          "capability": "read_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "write_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "deny_blocks",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "deny"
+        },
+        {
+          "capability": "shell_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "pytest=allow"
+        },
+        {
+          "capability": "mcp_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "confirm_ask",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "ask"
+        },
+        {
+          "capability": "changed_file_bind",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "src/example.py"
+        },
+        {
+          "capability": "bypass_nested_shell",
+          "status": "PARTIAL",
+          "coverage": "AUTHORIZED AT SHELL BOUNDARY",
+          "reason": "unscoped shell=deny; OS effects inside a permitted program are NOT SANDBOXED"
+        },
+        {
+          "capability": "post_tool_result",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "2 events"
+        },
+        {
+          "capability": "stale_blocks",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "stale_policy"
+        },
+        {
+          "capability": "agentd_down_fail_closed",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "agentd_unreachable:<urlopen error [Errno 61] Connection refused>"
+        },
+        {
+          "capability": "level2_credential",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "issue/verify plus AGENTD_TOKEN_FILE in install configs"
+        },
+        {
+          "capability": "session_id",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "occurrence accepted"
+        },
+        {
+          "capability": "occurrence_bound",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "session:conformance"
+        },
+        {
+          "capability": "subagent",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "no host subagent hook in this suite"
+        }
+      ]
+    },
+    {
+      "adapter": "mcp",
+      "tier": "beta-supported",
+      "release": "PASS WITH KNOWN RESIDUALS",
+      "control_coverage": true,
+      "post_result_coverage": false,
+      "fail_closed": true,
+      "results": [
+        {
+          "capability": "read_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "write_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "deny_blocks",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "deny"
+        },
+        {
+          "capability": "shell_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "pytest=allow"
+        },
+        {
+          "capability": "mcp_pre",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "allow"
+        },
+        {
+          "capability": "confirm_ask",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "confirm"
+        },
+        {
+          "capability": "changed_file_bind",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "src/example.py"
+        },
+        {
+          "capability": "bypass_nested_shell",
+          "status": "PARTIAL",
+          "coverage": "AUTHORIZED AT SHELL BOUNDARY",
+          "reason": "unscoped shell=deny; OS effects inside a permitted program are NOT SANDBOXED"
+        },
+        {
+          "capability": "post_tool_result",
+          "status": "PARTIAL",
+          "coverage": "CONTROLLED+POST-RESULT UNKNOWN",
+          "reason": "MCP stdio does not emit post-result; host must POST /v1/events"
+        },
+        {
+          "capability": "stale_blocks",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "stale_policy"
+        },
+        {
+          "capability": "agentd_down_fail_closed",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "agentd_unreachable:<urlopen error [Errno 61] Connection refused>"
+        },
+        {
+          "capability": "level2_credential",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "issue/verify plus AGENTD_TOKEN_FILE in install configs"
+        },
+        {
+          "capability": "session_id",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "occurrence accepted"
+        },
+        {
+          "capability": "occurrence_bound",
+          "status": "PASS",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "session:conformance"
+        },
+        {
+          "capability": "subagent",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "no host subagent hook in this suite"
+        }
+      ]
+    },
+    {
+      "adapter": "copilot",
+      "tier": "experimental",
+      "release": "EXPERIMENTAL",
+      "control_coverage": false,
+      "post_result_coverage": false,
+      "fail_closed": false,
+      "results": [
+        {
+          "capability": "read_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "write_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "shell_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "mcp_pre",
+          "status": "PARTIAL",
+          "coverage": "CONTROLLED+POST-RESULT UNKNOWN",
+          "reason": "install writes generic MCP stdio; host routing not proven"
+        },
+        {
+          "capability": "deny_blocks",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "confirm_ask",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "stale_blocks",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "agentd_down_fail_closed",
+          "status": "PARTIAL",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "same MCP client fail-closed; host must use that client"
+        },
+        {
+          "capability": "session_id",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "occurrence_bound",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "level2_credential",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "post_tool_result",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "changed_file_bind",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "subagent",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "bypass_nested_shell",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        }
+      ]
+    },
+    {
+      "adapter": "cline",
+      "tier": "experimental",
+      "release": "EXPERIMENTAL",
+      "control_coverage": false,
+      "post_result_coverage": false,
+      "fail_closed": false,
+      "results": [
+        {
+          "capability": "read_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "write_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "shell_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "mcp_pre",
+          "status": "PARTIAL",
+          "coverage": "CONTROLLED+POST-RESULT UNKNOWN",
+          "reason": "install writes generic MCP stdio; host routing not proven"
+        },
+        {
+          "capability": "deny_blocks",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "confirm_ask",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "stale_blocks",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "agentd_down_fail_closed",
+          "status": "PARTIAL",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "same MCP client fail-closed; host must use that client"
+        },
+        {
+          "capability": "session_id",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "occurrence_bound",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "level2_credential",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "post_tool_result",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "changed_file_bind",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "subagent",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "bypass_nested_shell",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        }
+      ]
+    },
+    {
+      "adapter": "roo",
+      "tier": "experimental",
+      "release": "EXPERIMENTAL",
+      "control_coverage": false,
+      "post_result_coverage": false,
+      "fail_closed": false,
+      "results": [
+        {
+          "capability": "read_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "write_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "shell_pre",
+          "status": "UNSUPPORTED",
+          "coverage": "NOT OBSERVED",
+          "reason": "no native editor hook"
+        },
+        {
+          "capability": "mcp_pre",
+          "status": "PARTIAL",
+          "coverage": "CONTROLLED+POST-RESULT UNKNOWN",
+          "reason": "install writes generic MCP stdio; host routing not proven"
+        },
+        {
+          "capability": "deny_blocks",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "confirm_ask",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "stale_blocks",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "agentd_down_fail_closed",
+          "status": "PARTIAL",
+          "coverage": "CONTROLLED+OBSERVED",
+          "reason": "same MCP client fail-closed; host must use that client"
+        },
+        {
+          "capability": "session_id",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "occurrence_bound",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "level2_credential",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "post_tool_result",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "changed_file_bind",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "subagent",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        },
+        {
+          "capability": "bypass_nested_shell",
+          "status": "UNKNOWN",
+          "coverage": "NOT OBSERVED",
+          "reason": "experimental until host proof"
+        }
+      ]
+    }
+  ]
+}

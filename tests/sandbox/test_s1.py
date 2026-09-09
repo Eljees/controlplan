@@ -140,7 +140,18 @@ def test_agentd_does_not_import_sandbox() -> None:
         assert "bwrap" not in text
 
 
-@pytest.mark.skipif(shutil.which("bwrap") is None, reason="bubblewrap not installed")
+def _bwrap_unshare_works() -> bool:
+    if shutil.which("bwrap") is None:
+        return False
+    completed = subprocess.run(
+        ["bwrap", "--unshare-all", "--die-with-parent", "--dev", "/dev", "--tmpfs", "/tmp", "--", "true"],
+        capture_output=True,
+        check=False,
+    )
+    return completed.returncode == 0
+
+
+@pytest.mark.skipif(not _bwrap_unshare_works(), reason="bwrap net namespace not permitted")
 def test_live_s1_hides_host_home(tmp_path: Path) -> None:
     repo = _git_repo(tmp_path)
     payload = plan_sandbox(
