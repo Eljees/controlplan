@@ -257,7 +257,16 @@ def main(argv: list[str] | None = None) -> int:
     why_p = sub.add_parser("why")
     _add_auth_args(why_p)
 
-    status_p = sub.add_parser("status")
+    status_p = sub.add_parser(
+        "status",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Examples:\n"
+            "  controlplan status\n"
+            "  controlplan --root ./project/.agentcontrol status\n"
+            "  controlplan status --agentd-url http://127.0.0.1:8746"
+        ),
+    )
     status_p.add_argument("--agentd-url", default=DEFAULT_AGENTD)
     watch_p = sub.add_parser(
         "watch",
